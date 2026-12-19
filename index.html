@@ -1424,7 +1424,7 @@ html[data-phase="playing"] .tonearm { transform: rotate(var(--arm-play)); }
         RELAY_HTTPS_BASE = 'https://pdr-relay.YOUR-SUBDOMAIN.workers.dev';
      See deploy/GITHUB-PAGES.md and deploy/README.md for details.
      ----------------------------------------------------------------- */
-  var RELAY_HTTPS_BASE = 'https://pdr-relay.idpaulchiang.workers.dev/';
+  var RELAY_HTTPS_BASE = 'https://pdr-relay.你的子域.workers.dev/pdr';
   var HTTPS_RELAY_BASE = RELAY_HTTPS_BASE.trim().replace(/\/+$/, '');
   var RELAY_BASE = (location.protocol === 'https:')
     ? (HTTPS_RELAY_BASE || '/pdr')
