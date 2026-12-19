@@ -45,6 +45,7 @@ python -m http.server 8000
 
 - **本地文件、`http://localhost` 或普通 HTTP 站点**：直接可用，使用上面的官方地址。
 - **HTTPS 站点**：浏览器会拦截混合内容。页面在这种情况下会自动改用同源的 `/pdr/...` 路径；需要你在反向代理上把 `/pdr/*` 转发到 `http://relay.publicdomainradio.org/`。页面固定使用根路径 `/pdr`；如果希望改用其他前缀，才需要修改 `index.html` 里的 `'/pdr'` 并同步调整反向代理。
+建议直接把index.html文件保存在本地使用
 
 完整的域名、证书、部署、验证和排查步骤见 [deploy/README.md](deploy/README.md)。可直接复制的配置：[Caddyfile.example](deploy/Caddyfile.example)、[nginx.conf.example](deploy/nginx.conf.example)。
 
