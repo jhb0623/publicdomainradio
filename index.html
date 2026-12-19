@@ -1417,9 +1417,7 @@ html[data-phase="playing"] .tonearm { transform: rotate(var(--arm-play)); }
      to it directly. On an HTTPS deployment, requests go to a same-origin
      /pdr/* reverse proxy instead (see deploy/README.md for Caddy and Nginx setups).
      ----------------------------------------------------------------- */
-  var RELAY_BASE = (location.protocol === 'https:')
-    ? '/pdr'
-    : 'http://relay.publicdomainradio.org';
+  var RELAY_BASE = https://pdr-relay.idpaulchiang.workers.dev';
 
   var STATIONS = {
     classical: {
