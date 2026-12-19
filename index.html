@@ -1414,10 +1414,21 @@ html[data-phase="playing"] .tonearm { transform: rotate(var(--arm-play)); }
   /* -----------------------------------------------------------------
      Stations — official relay of the Swiss Foundation Public Domain.
      The relay is HTTP-only. Opened locally or over HTTP, the page talks
-     to it directly. On an HTTPS deployment, requests go to a same-origin
-     /pdr/* reverse proxy instead (see deploy/README.md for Caddy and Nginx setups).
+     to it directly.
+
+     HTTPS hosting has two options:
+     1. Caddy / Nginx on a server: leave RELAY_HTTPS_BASE empty; requests
+        go to the same-origin /pdr/* reverse proxy.
+     2. GitHub Pages (static hosting, no server): deploy
+        deploy/cloudflare-worker.js, then put the Worker origin here:
+        RELAY_HTTPS_BASE = 'https://pdr-relay.YOUR-SUBDOMAIN.workers.dev';
+     See deploy/GITHUB-PAGES.md and deploy/README.md for details.
      ----------------------------------------------------------------- */
-  var RELAY_BASE = https://pdr-relay.idpaulchiang.workers.dev';
+  var RELAY_HTTPS_BASE = 'https://pdr-relay.idpaulchiang.workers.dev/';
+  var HTTPS_RELAY_BASE = RELAY_HTTPS_BASE.trim().replace(/\/+$/, '');
+  var RELAY_BASE = (location.protocol === 'https:')
+    ? (HTTPS_RELAY_BASE || '/pdr')
+    : 'http://relay.publicdomainradio.org';
 
   var STATIONS = {
     classical: {
@@ -1682,7 +1693,7 @@ html[data-phase="playing"] .tonearm { transform: rotate(var(--arm-play)); }
         };
       case 'error':
         var offline = location.protocol === 'https:'
-          ? '请确认 /pdr 反向代理已配置，或稍后重试'
+          ? '请确认 HTTPS 代理已配置，或稍后重试'
           : '请检查网络后，再按一次播放';
         return {
           kicker: 'OFF AIR',
