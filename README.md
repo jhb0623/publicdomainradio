@@ -15,7 +15,8 @@
 python -m http.server 8000
 # 打开 http://localhost:8000/
 ```
-## 已经用WebToAPP进行封装，android可以安装app
+## 已经用WebToAPP进行封装，android可以安装 公共领域电台_v1.0.0.APK
+
 打开页面后：
 
 - 点击金色播放按钮，唱针落下并开始实时播放；再次点击暂停。
@@ -37,62 +38,6 @@ python -m http.server 8000
 三路都是官方 128 kbps MP3 直播。曲目信息来自 `http://relay.publicdomainradio.org/json.xsl`；因为该接口只有 JSONP，页面把它放进一个不带 `allow-same-origin` 的沙箱 iframe，再用 `postMessage` 只取回曲目数据，避免第三方脚本接触页面 DOM。
 
 电台服务、曲目与曲目信息由第三方（Swiss Foundation Public Domain）提供，本项目与其没有关联。
-
-## 关于 HTTPS
-
-官方 relay 只提供 HTTP，因此：
-
-- **本地文件、`http://localhost` 或普通 HTTP 站点**：直接可用，使用上面的官方地址。
-- **HTTPS 站点**：浏览器会拦截混合内容。页面在这种情况下会自动改用同源的 `/pdr/...` 路径；需要你在反向代理上把 `/pdr/*` 转发到 `http://relay.publicdomainradio.org/`。若站点部署在子目录，请把 `index.html` 里的 `'/pdr'` 改成相应路径，并同步调整反向代理。
-
-例如 Caddy：
-
-```caddyfile
-radio.example.com {
-    handle_path /pdr/* {
-        reverse_proxy http://relay.publicdomainradio.org {
-            flush_interval -1
-        }
-    }
-    handle {
-        root * /srv/public-domain-gramophone
-        file_server
-    }
-}
-```
-
-Nginx 的关键部分：
-
-```nginx
-location /pdr/ {
-    proxy_pass http://relay.publicdomainradio.org/;
-    proxy_http_version 1.1;
-    proxy_buffering off;
-    proxy_read_timeout 3600s;
-}
-```
-
-没有反向代理时，HTTPS 页面会显示“电台暂时失联”，曲目信息也会不可用。
-
-## 细节
-
-- 页面顶部只保留标题“公共领域电台”和 ON AIR 状态；木质底座与转盘托盘已移除，唱片、唱臂和阴影直接落在页面背景上。
-- 唱臂落下时唱针压到唱片纹路中；暂停时唱臂抬起、唱片停转，并断开直播连接。
-- 三种唱片使用不同颜色与标签：古典是奶白标 + 黑胶，爵士是橙标 + 墨绿胶，民俗是墨绿标 + 墨绿胶。
-- 唱片以 33⅓ 转/分的视觉速度旋转；切换唱片时有抬起、闪换、落针的过渡。`prefers-reduced-motion` 下会关闭装饰性动画。
-- 响应式：桌面为左侧控台 + 右侧唱片盘；窄屏从顶部标题开始，按“唱片盘 → 控制 → 曲目卡 → 唱片架”的顺序排布。
-- 已接入 Media Session API，系统媒体键可以播放 / 暂停。
-- 播放时 `audio.volume` 固定为 1，音频以满电平交给操作系统；最终音量始终由电脑或手机的外部音量控制决定。
-
-## 图标
-
-![应用图标](icon-512.png)
-
-- `icon.svg`：主矢量图标，胡桃木唱盘、黑胶、镀金唱臂与 PD 唱片标。
-- `icon-1024.png`、`icon-512.png`、`icon-192.png`：不同尺寸的应用图标（圆角透明底）。
-- `favicon.ico`：包含 16–256 px 多尺寸的浏览器图标。
-- `apple-touch-icon.png`：180 px 正方形版本，供 iOS 主屏幕使用。
-- 页面头部已接入 `favicon.ico`、`icon.svg` 与 `apple-touch-icon.png`。
 
 ## 来源
 
